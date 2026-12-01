@@ -460,7 +460,7 @@ export default function Practice({
           {mode === "mission" ? (
             <dl className="mt-4 grid grid-cols-3 gap-2">
               <Stat label="걸린 시간" value={formatSeconds(elapsed)} />
-              <Stat label="혼자서 맞춘 비율" value={`${ratio}%`} />
+              <Stat label="혼자 맞춘 비율" value={`${ratio}%`} />
               <Stat label="힌트·실수" value={`${hintsUsed}·${wrongTaps}`} />
             </dl>
           ) : (

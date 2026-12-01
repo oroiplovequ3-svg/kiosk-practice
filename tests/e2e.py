@@ -81,7 +81,7 @@ def run():
 
         page.get_by_test_id("choice-takeout").click()
         page.wait_for_timeout(500)
-        page.screenshot(path=f"{SHOT_DIR}/kiosk-cafe-menu-390.png")
+        page.screenshot(path=f"{SHOT_DIR}/kiosk-cafe-390.png")
         page.get_by_test_id("menu-item-cafe-ice-americano").click()
         page.wait_for_timeout(500)
         page.screenshot(path=f"{SHOT_DIR}/kiosk-cafe-popup-390.png")
@@ -90,7 +90,7 @@ def run():
         page.get_by_test_id("choice-skip-point").click()
         expect(page.get_by_text("결제할 금액")).to_be_visible()
         page.wait_for_timeout(600)
-        page.screenshot(path=f"{SHOT_DIR}/kiosk-cafe-390.png")
+        page.screenshot(path=f"{SHOT_DIR}/kiosk-cafe-pay-390.png")
         page.get_by_test_id("card-insert").click()
 
         expect(page.get_by_test_id("done-screen")).to_be_visible()

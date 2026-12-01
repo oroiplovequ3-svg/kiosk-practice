@@ -13,3 +13,4 @@ npm-debug.log*
 .next-build
 build*.log
 server.log
+.next-build*
