@@ -202,6 +202,9 @@ function MenuCard({ item, hint, onTap }: { item: MenuItem; hint: boolean; onTap:
         <span className="line-clamp-2 break-keep text-[12.5px] font-bold leading-[1.22] text-[#141414]">
           {item.name}
         </span>
+        <span className="mt-0.5 line-clamp-1 text-[9.5px] font-semibold leading-tight text-black/45">
+          {item.desc}
+        </span>
         <span className="mt-auto pt-1 text-[13px] font-black text-[#141414]">{won(item.price)}</span>
       </span>
       {hint ? <HintBadge /> : null}
