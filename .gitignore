@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+dist
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.vercel
+.next-build
+build*.log
+server.log
