@@ -14,3 +14,5 @@ npm-debug.log*
 build*.log
 server.log
 .next-build*
+.next-stale*
+.next-build-stale*

@@ -6,18 +6,18 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#111C33",
-          2: "#33415C",
-          muted: "#5A6880",
-          faint: "#8C97AA",
+          DEFAULT: "#241E19",
+          2: "#4A4038",
+          muted: "#6A5A47",
+          faint: "#9C8B74",
         },
-        paper: "#FBF7F0",
+        paper: "#F3EDE3",
         card: "#FFFFFF",
         brand: {
-          DEFAULT: "#1B4CE0",
-          700: "#143AB0",
-          100: "#E3E9FF",
-          50: "#EFF3FF",
+          DEFAULT: "#B4401C",
+          700: "#8A2F13",
+          100: "#F3D9CF",
+          50: "#FBEDE7",
         },
         warm: {
           DEFAULT: "#E4570E",
@@ -25,7 +25,7 @@ const config: Config = {
         },
         good: "#127A45",
         hint: "#FFC400",
-        line: "#D8DEE9",
+        line: "#DCCDBA",
       },
       fontFamily: {
         sans: [
@@ -42,33 +42,27 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        card: "0 2px 4px rgba(17,28,51,.06), 0 10px 28px -16px rgba(17,28,51,.35)",
-        sheet: "0 -12px 32px -18px rgba(17,28,51,.45)",
+        card: "0 2px 4px rgba(36,30,25,.06), 0 10px 28px -16px rgba(36,30,25,.35)",
+        sheet: "0 -12px 32px -18px rgba(36,30,25,.45)",
       },
       keyframes: {
-        hintPulse: {
-          "0%, 100%": {
-            boxShadow: "0 0 0 0 rgba(255,196,0,.0)",
-            borderColor: "#FFC400",
-          },
-          "50%": {
-            boxShadow: "0 0 0 8px rgba(255,196,0,.45)",
-            borderColor: "#E0A800",
-          },
-        },
         rise: {
-          from: { opacity: "0", transform: "translateY(12px)" },
+          from: { opacity: "0", transform: "translateY(10px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         pop: {
-          from: { opacity: "0", transform: "scale(.96)" },
+          from: { opacity: "0", transform: "scale(.95)" },
           to: { opacity: "1", transform: "scale(1)" },
+        },
+        sheet: {
+          from: { opacity: "0", transform: "translateY(100%)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        hintPulse: "hintPulse 1.1s ease-in-out infinite",
         rise: "rise .22s ease",
         pop: "pop .2s ease",
+        sheet: "sheet .26s cubic-bezier(.22,.8,.3,1)",
       },
     },
   },

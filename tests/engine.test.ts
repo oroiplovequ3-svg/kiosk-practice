@@ -3,12 +3,14 @@ import test from "node:test";
 import {
   badgeFor,
   buildShareText,
+  cartCount,
   cartLines,
   formatSeconds,
   independentRatio,
   linesTotal,
-  requirementMet,
   missingItems,
+  missingMessage,
+  requirementMet,
   stepNumber,
 } from "../src/lib/engine.ts";
 import type { MenuItem } from "../src/lib/kiosk-data.ts";
@@ -52,6 +54,12 @@ test("cartLines는 담은 수량과 메뉴를 영수증 줄로 바꾼다", () =>
   assert.equal(linesTotal(lines), 10000);
 });
 
+test("cartCount는 담긴 그릇 수를 센다", () => {
+  assert.equal(cartCount({}), 0);
+  assert.equal(cartCount({ kimchi: 1, rice: 2 }), 3);
+  assert.equal(cartCount({ kimchi: 0 }), 0);
+});
+
 test("requirementMet와 missingItems는 미션 수량을 확인한다", () => {
   const require = { kimchi: 1, rice: 1 };
   assert.equal(requirementMet({ kimchi: 1, rice: 1 }, require), true);
@@ -61,6 +69,13 @@ test("requirementMet와 missingItems는 미션 수량을 확인한다", () => {
   assert.deepEqual(missingItems({}, require), ["kimchi", "rice"]);
   assert.equal(requirementMet({}, undefined), false);
   assert.equal(requirementMet({ anything: 1 }, undefined), true);
+});
+
+test("missingMessage는 아직 담지 않은 메뉴를 사람 말로 알려 준다", () => {
+  const require = { kimchi: 1, rice: 2 };
+  assert.equal(missingMessage({}, require, items), "김치찌개 1개, 공기밥 2개가 더 필요해요. 메뉴를 눌러 담아 주세요.");
+  assert.equal(missingMessage({ kimchi: 1 }, require, items), "공기밥 2개가 더 필요해요. 메뉴를 눌러 담아 주세요.");
+  assert.equal(missingMessage({ kimchi: 1, rice: 2 }, require, items), "");
 });
 
 test("buildShareText는 미션 결과를 가족에게 보낼 문구로 만든다", () => {
@@ -77,7 +92,7 @@ test("buildShareText는 미션 결과를 가족에게 보낼 문구로 만든다
   assert.match(text, /47초/);
   assert.match(text, /100%/);
   assert.match(text, /혼자서 척척/);
-  assert.match(text, /kiosk-practice\.vercel\.app/);
+  assert.match(text, /kiosk-practice-nu\.vercel\.app/);
 
   const free = buildShareText({
     mode: "free",

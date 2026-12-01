@@ -1,8 +1,8 @@
-import type { Kiosk, MenuItem } from "./kiosk-data";
+import type { Kiosk, MenuItem, ReceiptLine } from "./kiosk-data";
+
+export type { ReceiptLine };
 
 export type Mode = "mission" | "free";
-
-export type ReceiptLine = { name: string; qty: number; price: number };
 
 export type Badge = {
   tier: "gold" | "silver" | "bronze";
@@ -70,6 +70,11 @@ export function cartLines(cart: Record<string, number>, items: MenuItem[]): Rece
     .filter((line): line is ReceiptLine => line !== null && line.qty > 0);
 }
 
+/** 장바구니에 담긴 총 개수 */
+export function cartCount(cart: Record<string, number>): number {
+  return Object.values(cart).reduce((sum, qty) => sum + Math.max(0, qty), 0);
+}
+
 export function requirementMet(cart: Record<string, number>, requireQty?: Record<string, number>): boolean {
   if (!requireQty) return Object.values(cart).some((qty) => qty > 0);
   return Object.entries(requireQty).every(([id, qty]) => (cart[id] ?? 0) >= qty);
@@ -79,6 +84,24 @@ export function missingItems(cart: Record<string, number>, requireQty: Record<st
   return Object.entries(requireQty)
     .filter(([id, qty]) => (cart[id] ?? 0) < qty)
     .map(([id]) => id);
+}
+
+/** 아직 담지 않은 메뉴를 사람 말로 알려 준다: "김치찌개 1개, 공기밥 1개가 더 필요해요." */
+export function missingMessage(
+  cart: Record<string, number>,
+  requireQty: Record<string, number>,
+  items: MenuItem[],
+): string {
+  const parts = Object.entries(requireQty)
+    .map(([id, qty]) => {
+      const need = qty - (cart[id] ?? 0);
+      if (need <= 0) return null;
+      const item = items.find((i) => i.id === id);
+      return `${item ? item.name : id} ${need}개`;
+    })
+    .filter((part): part is string => part !== null);
+  if (parts.length === 0) return "";
+  return `${parts.join(", ")}가 더 필요해요. 메뉴를 눌러 담아 주세요.`;
 }
 
 export function buildShareText(input: {
@@ -91,7 +114,7 @@ export function buildShareText(input: {
   url?: string;
 }): string {
   const time = formatSeconds(input.seconds);
-  const url = input.url || "https://kiosk-practice.vercel.app";
+  const url = input.url || "https://kiosk-practice-nu.vercel.app";
   if (input.mode === "free") {
     return [
       "🧓 키오스크 연습실 · 자유 연습",
